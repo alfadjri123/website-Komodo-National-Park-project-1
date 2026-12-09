@@ -1,0 +1,284 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-bg-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-text: #f4fbff;
+  --ink-soft: rgba(244, 251, 255, 0.78);
+  --ink-dark: rgba(18, 24, 32, 0.88);
+}
+
+
+/* supaya background nya jadi gambar */
+body {
+  
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--glass-text);
+  background-image:
+    linear-gradient(180deg, rgba(8, 18, 28, 0.4), rgba(8, 18, 28, 0.58)),
+    url("122.avif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Navbar glass */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+}
+
+.navbar-glass .navbar-brand {
+  font-family: sans-serif, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: color 0.25s ease;
+}
+
+.navbar-glass .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  padding: 0.55rem 0.30rem;
+  transition: color 0.25s ease;
+}
+
+.navbar-glass .nav-link:hover,
+.navbar-glass .nav-link.active {
+  color: #fff;
+}
+
+.navbar-glass .navbar-toggler {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: border-color 0.25s ease;
+}
+
+.navbar-glass .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.2);
+}
+
+.navbar-glass .navbar-toggler-icon {
+  filter: invert(1);
+  transition: filter 0.25s ease;
+}
+
+/* Saat scroll: teks gelap, background glass tetap sama */
+.navbar-glass.is-scrolled .navbar-brand,
+.navbar-glass.is-scrolled .nav-link {
+  color: #121820;
+}
+
+.navbar-glass.is-scrolled .nav-link:hover,
+.navbar-glass.is-scrolled .nav-link.active {
+  color: #000000;
+}  
+
+.navbar-glass.is-scrolled .navbar-toggler {
+  border-color: rgba(18, 24, 32, 0.25);
+}
+
+.navbar-glass.is-scrolled .navbar-toggler-icon {
+  filter: none;
+}
+
+.navbar-glass.is-scrolled .btn-glass-sm {
+  color: #121820;
+  border-color: rgba(18, 24, 32, 0.28);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Glass buttons (semua tombol) */
+.btn-glass,
+.btn-glass-soft,
+.btn-glass-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: var(--glass-text);
+  font-family: Orbitron, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-glass {
+  padding: 0.9rem 1.9rem;
+  font-size: 0.74rem;
+}
+
+.btn-glass-sm {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.btn-glass-soft {
+  padding: 0.9rem 1.9rem;
+  font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-glass:hover,
+.btn-glass-soft:hover,
+.btn-glass-sm:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-strong);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+.btn-glass:active,
+.btn-glass-soft:active,
+.btn-glass-sm:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Hero */
+.hero {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.hero-brand {
+  margin: 0;
+  font-family: Orbitron, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+      text-transform: uppercase;
+  color: var(--ink-soft);
+  animation: fade-up 0.8s ease both;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(1.8rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+  animation: fade-up 0.9s 0.08s ease both;
+}
+
+.hero-sub {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  animation: fade-up 0.9s 0.16s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.55rem;
+  animation: fade-up 1s 0.24s ease both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    gap: 0.95rem;
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .hero-brand {
+    letter-spacing: 0.28em;
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-glass,
+  .btn-glass-soft {
+    width: 100%;
+  }
+}
+
+/* Paket wisata */
+.paket-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.paket-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(8, 18, 28, 0.16) !important;
+}
+
+.paket-card-featured {
+  border: 1px solid rgba(13, 110, 253, 0.35) !important;
+}
+
+.paket-list {
+  color: #5a6570;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.paket-price {
+  font-family: Orbitron, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0d6efd;
+}
+
+.paket-price small {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
